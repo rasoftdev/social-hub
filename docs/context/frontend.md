@@ -1,6 +1,6 @@
 # Frontend
 
-`src/renderer/styles.css` defines the dark theme. `index.html` holds the shell and forms. `renderer.js` creates cards, lists and menus with Lucide glyphs and service SVGs from `icons.js`.
+`src/renderer/styles.css` defines the dark theme. `index.html` holds the shell and forms. `renderer.js` creates cards, lists and menus with Lucide glyphs and service SVGs from `icons.js`, including X's white mark on a black rounded square.
 
 | CSS variables |
 | --- |

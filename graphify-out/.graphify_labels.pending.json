@@ -16,8 +16,5 @@
   "14": "arquitectura.md",
   "15": "decisiones.md",
   "16": "glosario.md",
-  "17": "updateTray",
-  "18": "createView",
-  "19": "registerIpc",
-  "20": "setTitleCount"
+  "17": "services.js"
 }

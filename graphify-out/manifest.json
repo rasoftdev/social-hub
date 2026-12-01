@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1795655441.184745,
-    "seen": 1795655734.3843212,
-    "ast_hash": "e0f2e805c2131272451545e79cd766a7",
+    "mtime": 1796155886.5570068,
+    "seen": 1796155939.3037941,
+    "ast_hash": "781b90cc2595b7d55d0c477ada7fd010",
     "semantic_hash": ""
   },
   "scripts/make-icons.js": {
@@ -24,15 +24,15 @@
     "semantic_hash": ""
   },
   "src/main/main.js": {
-    "mtime": 1795655614.0819306,
-    "seen": 1795655734.3843377,
-    "ast_hash": "5013fc853ef9dcead3926b5dd978b6ab",
+    "mtime": 1795802865.6496575,
+    "seen": 1796155939.303821,
+    "ast_hash": "5693dd2a51f59b62445013514a619dc1",
     "semantic_hash": ""
   },
   "src/main/services.js": {
-    "mtime": 1795655441.1837397,
-    "seen": 1795655734.3843415,
-    "ast_hash": "523b24497aa99576d434409f6211c822",
+    "mtime": 1796155856.4202788,
+    "seen": 1796155939.3038266,
+    "ast_hash": "d7452711755928696a9587ed24998c69",
     "semantic_hash": ""
   },
   "src/preload/service-preload.js": {
@@ -48,15 +48,15 @@
     "semantic_hash": ""
   },
   "src/renderer/i18n.js": {
-    "mtime": 1795655441.1852524,
-    "seen": 1795655734.3843472,
-    "ast_hash": "432933fc1881c90f34f60c32e39e0038",
+    "mtime": 1796155932.7739818,
+    "seen": 1796155939.3038354,
+    "ast_hash": "f345a243a47f991f285f8175d5c73d2a",
     "semantic_hash": ""
   },
   "src/renderer/icons.js": {
-    "mtime": 1795655441.1837397,
-    "seen": 1795655734.3843486,
-    "ast_hash": "3cedc2251b170c8b24bee9723b22d827",
+    "mtime": 1796155858.9139209,
+    "seen": 1796155939.3038378,
+    "ast_hash": "9f0a6c2933d38ac200de1202405a8c7f",
     "semantic_hash": ""
   },
   "src/renderer/renderer.js": {
@@ -78,21 +78,21 @@
     "semantic_hash": ""
   },
   "README.es.md": {
-    "mtime": 1795655577.7728138,
-    "seen": 1795655734.3843555,
-    "ast_hash": "149d4628ac7eaff86bbc19146fdd2124",
+    "mtime": 1796155889.1347191,
+    "seen": 1796155939.303848,
+    "ast_hash": "7c11234743ac8445223f8fcad764b1dd",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795655577.7702987,
-    "seen": 1795655734.384357,
-    "ast_hash": "86d11520f72eb9451e59af6c8925ae65",
+    "mtime": 1796155887.904879,
+    "seen": 1796155939.3038502,
+    "ast_hash": "87854f8555d81510fcad0a6eafe26ed5",
     "semantic_hash": ""
   },
   "docs/context/architecture.md": {
-    "mtime": 1795655595.4392061,
-    "seen": 1795655734.3843584,
-    "ast_hash": "f11d7462195598aea52a903b768777e5",
+    "mtime": 1796155907.9073942,
+    "seen": 1796155939.3038528,
+    "ast_hash": "4d6b46683550165b36266d43e1651b8a",
     "semantic_hash": ""
   },
   "docs/context/conventions.md": {
@@ -102,15 +102,15 @@
     "semantic_hash": ""
   },
   "docs/context/decisions.md": {
-    "mtime": 1795653603.9607618,
-    "seen": 1795654858.9523757,
-    "ast_hash": "d2ec6f27333440c4ccc416ac7fca2911",
+    "mtime": 1795708271.9416897,
+    "seen": 1796155939.3038578,
+    "ast_hash": "ace11283907d93b6a2d91d7ba13523ad",
     "semantic_hash": ""
   },
   "docs/context/frontend.md": {
-    "mtime": 1795655990.204201,
-    "seen": 1795655998.4271536,
-    "ast_hash": "0ac89a404e6a3de9978a3df0ecf1488e",
+    "mtime": 1796155910.3286197,
+    "seen": 1796155939.30386,
+    "ast_hash": "eccbbfa543d4323897308cc80d51aaa0",
     "semantic_hash": ""
   },
   "docs/context/glossary.md": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "docs/context/known-issues.md": {
-    "mtime": 1795653642.820608,
-    "seen": 1795654858.952379,
-    "ast_hash": "b3654431939a0ec5ab216df86b799172",
+    "mtime": 1795708271.9426942,
+    "seen": 1796155939.3038647,
+    "ast_hash": "88fddc02d54b83fbb086281734d8bf43",
     "semantic_hash": ""
   },
   "docs/context/workflow.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "docs/contexto/arquitectura.md": {
-    "mtime": 1795655595.4402094,
-    "seen": 1795655734.38437,
-    "ast_hash": "187d9d92edf2d90e1241b0ae659db974",
+    "mtime": 1796155909.1299205,
+    "seen": 1796155939.3038695,
+    "ast_hash": "35c5a4d9686d40af3ab1d64e20e5e8ef",
     "semantic_hash": ""
   },
   "docs/contexto/convenciones.md": {
@@ -144,15 +144,15 @@
     "semantic_hash": ""
   },
   "docs/contexto/decisiones.md": {
-    "mtime": 1795653603.9617693,
-    "seen": 1795654858.952384,
-    "ast_hash": "bad612a27ca3dda90e2b0fb14a9bc9a6",
+    "mtime": 1795708271.9416897,
+    "seen": 1796155939.303874,
+    "ast_hash": "8ab5f094af9900226c216ffde5abe429",
     "semantic_hash": ""
   },
   "docs/contexto/errores-conocidos.md": {
-    "mtime": 1795653642.8216145,
-    "seen": 1795654858.952385,
-    "ast_hash": "5098e3affac28319d3765cf7e7cdaa31",
+    "mtime": 1795708271.9426942,
+    "seen": 1796155939.3038764,
+    "ast_hash": "486779bc1580f42a6349f4b91444c078",
     "semantic_hash": ""
   },
   "docs/contexto/flujo-de-trabajo.md": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "docs/contexto/frontend.md": {
-    "mtime": 1795655990.206206,
-    "seen": 1795655998.4271696,
-    "ast_hash": "330feb4e5a65b3a48ba1080d6de8ab1e",
+    "mtime": 1796155911.602212,
+    "seen": 1796155939.303881,
+    "ast_hash": "ba6b5d7ca005900d6131ed30dd52d319",
     "semantic_hash": ""
   },
   "docs/contexto/glosario.md": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/renderer/index.html": {
-    "mtime": 1795655441.1857512,
-    "seen": 1795655734.3843808,
-    "ast_hash": "5a2ee49c41dc05e3a276888ed4a59a53",
+    "mtime": 1796155885.287135,
+    "seen": 1796155939.303886,
+    "ast_hash": "dad29e345a50b5d0cf27dd5a4f1880f5",
     "semantic_hash": ""
   },
   "SocialHub.webp": {
@@ -294,9 +294,15 @@
     "semantic_hash": ""
   },
   "src/main/service-theme.js": {
-    "mtime": 1795655614.122645,
-    "seen": 1795655734.3843398,
-    "ast_hash": "49cd3d714c0a7c68951abf5aaa8d8e35",
+    "mtime": 1796155857.669285,
+    "seen": 1796155939.3038244,
+    "ast_hash": "0bd0e8e98d799e09c7de707e18ea2460",
+    "semantic_hash": ""
+  },
+  "docs/icons/x.svg": {
+    "mtime": 1796155890.3588252,
+    "seen": 1796155939.30393,
+    "ast_hash": "d970ec57ccc6f5e44feef872b857a336",
     "semantic_hash": ""
   },
   "package-lock.json": {

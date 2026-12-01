@@ -1,6 +1,6 @@
 # Frontend
 
-`src/renderer/styles.css` define el tema oscuro. `index.html` contiene la estructura y los formularios. `renderer.js` crea tarjetas, listas y menús con glifos Lucide y SVG de servicios de `icons.js`.
+`src/renderer/styles.css` define el tema oscuro. `index.html` contiene la estructura y los formularios. `renderer.js` crea tarjetas, listas y menús con glifos Lucide y SVG de servicios de `icons.js`, incluido el símbolo blanco de X sobre un cuadrado negro redondeado.
 
 | Variables CSS |
 | --- |
