@@ -345,6 +345,22 @@ function createView(account) {
   wc.setUserAgent(USER_AGENT);
   applyServiceTheme(view, account.service, SERVICES[account.service].url);
 
+  wc.on('context-menu', (_event, { x, y, mediaType, hasImageContents, srcURL }) => {
+    if (mediaType !== 'image' || !hasImageContents) return;
+    const lang = effectiveLang();
+    Menu.buildFromTemplate([
+      {
+        label: mt(lang, 'image.copy'),
+        click: () => { if (!wc.isDestroyed()) wc.copyImageAt(x, y); }
+      },
+      {
+        label: mt(lang, 'image.save'),
+        enabled: /^(https:\/\/|blob:https:\/\/|data:image\/)/i.test(srcURL),
+        click: () => { if (!wc.isDestroyed()) wc.downloadURL(srcURL); }
+      }
+    ]).popup({ window: win });
+  });
+
   wc.setWindowOpenHandler(({ url }) => {
     if (isInViewAllowed(account.service, url)) {
       wc.loadURL(url).catch(() => {});

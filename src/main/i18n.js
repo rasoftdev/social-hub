@@ -2,12 +2,16 @@
 
 const STRINGS = {
   es: {
+    'image.copy': 'Copiar imagen',
+    'image.save': 'Guardar imagen como…',
     unread: '{n} sin leer',
     'tray.open': 'Abrir Social Hub',
     'tray.quit': 'Salir',
     'tray.hint': 'Social Hub sigue abierto en la bandeja y te avisará de nuevas notificaciones.'
   },
   en: {
+    'image.copy': 'Copy image',
+    'image.save': 'Save image as…',
     unread: '{n} unread',
     'tray.open': 'Open Social Hub',
     'tray.quit': 'Quit',

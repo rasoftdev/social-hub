@@ -1,17 +1,17 @@
-# Graph Report - social-hub  (2026-12-01)
+# Graph Report - social-hub  (2026-12-05)
 
 ## Corpus Check
-- 30 files · ~15,986 words
+- 30 files · ~16,260 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 2, .css 2, .woff 1)
 
 ## Summary
-- 259 nodes · 427 edges · 18 communities (9 shown, 9 thin omitted)
+- 259 nodes · 429 edges · 18 communities (9 shown, 9 thin omitted)
 - Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `055d2345`
+- Built from commit: `ecae2c14`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,7 +37,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `AccountStore` - 17 edges
-2. `createView()` - 14 edges
+2. `createView()` - 16 edges
 3. `renderSidebar()` - 14 edges
 4. `registerIpc()` - 13 edges
 5. `renderHome()` - 13 edges
@@ -111,7 +111,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Are the 2 inferred relationships involving `AccountStore` (e.g. with `Conventions` and `Convenciones`) actually correct?**
   _`AccountStore` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **Should `main.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.07231638418079096 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07344632768361582 - nodes in this community are weakly interconnected._
 - **Why does `AccountStore` connect `AccountStore` to `main.js`, `accounts.js`?**
   _High betweenness centrality (0.111) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `createView()` (e.g. with `Known issues` and `Errores conocidos`) actually correct?**

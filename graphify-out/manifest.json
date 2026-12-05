@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1796155886.5570068,
-    "seen": 1796155939.3037941,
-    "ast_hash": "781b90cc2595b7d55d0c477ada7fd010",
+    "mtime": 1796511910.7214992,
+    "seen": 1796511913.932389,
+    "ast_hash": "592e2cb1e54ded31270f9f921078fbe7",
     "semantic_hash": ""
   },
   "scripts/make-icons.js": {
@@ -18,21 +18,21 @@
     "semantic_hash": ""
   },
   "src/main/i18n.js": {
-    "mtime": 1795652986.80969,
-    "seen": 1795654858.9523585,
-    "ast_hash": "b432bbb07a309178d37e7554f4d02e55",
+    "mtime": 1796511874.3064914,
+    "seen": 1796511913.9324095,
+    "ast_hash": "6076e9c777c035f304457fd16d47a773",
     "semantic_hash": ""
   },
   "src/main/main.js": {
-    "mtime": 1795802865.6496575,
-    "seen": 1796155939.303821,
-    "ast_hash": "5693dd2a51f59b62445013514a619dc1",
+    "mtime": 1796511872.0434093,
+    "seen": 1796511913.9324129,
+    "ast_hash": "aa77f36850aa385890679636f11c12bf",
     "semantic_hash": ""
   },
   "src/main/services.js": {
-    "mtime": 1796155856.4202788,
-    "seen": 1796155939.3038266,
-    "ast_hash": "d7452711755928696a9587ed24998c69",
+    "mtime": 1796511869.8832467,
+    "seen": 1796511913.93242,
+    "ast_hash": "8e26b6c896911280e9421059e1cbe1db",
     "semantic_hash": ""
   },
   "src/preload/service-preload.js": {
@@ -48,15 +48,15 @@
     "semantic_hash": ""
   },
   "src/renderer/i18n.js": {
-    "mtime": 1796155932.7739818,
-    "seen": 1796155939.3038354,
-    "ast_hash": "f345a243a47f991f285f8175d5c73d2a",
+    "mtime": 1796511910.751289,
+    "seen": 1796511913.9324288,
+    "ast_hash": "67b1b8deaa4f5b283080e20ef27ae477",
     "semantic_hash": ""
   },
   "src/renderer/icons.js": {
-    "mtime": 1796155858.9139209,
-    "seen": 1796155939.3038378,
-    "ast_hash": "9f0a6c2933d38ac200de1202405a8c7f",
+    "mtime": 1796511895.9341047,
+    "seen": 1796511913.9324312,
+    "ast_hash": "0bc6a36284b40fed4c6544b5444c780b",
     "semantic_hash": ""
   },
   "src/renderer/renderer.js": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796155887.904879,
-    "seen": 1796155939.3038502,
-    "ast_hash": "87854f8555d81510fcad0a6eafe26ed5",
+    "mtime": 1796511910.7214992,
+    "seen": 1796511913.9324427,
+    "ast_hash": "e63f64d38f1087bc69ac1be304f6b62c",
     "semantic_hash": ""
   },
   "docs/context/architecture.md": {
-    "mtime": 1796155907.9073942,
-    "seen": 1796155939.3038528,
-    "ast_hash": "4d6b46683550165b36266d43e1651b8a",
+    "mtime": 1796511910.751289,
+    "seen": 1796511913.9324458,
+    "ast_hash": "2bf1a4e6310905a64af34dc8a384b9d1",
     "semantic_hash": ""
   },
   "docs/context/conventions.md": {
@@ -108,9 +108,9 @@
     "semantic_hash": ""
   },
   "docs/context/frontend.md": {
-    "mtime": 1796155910.3286197,
-    "seen": 1796155939.30386,
-    "ast_hash": "eccbbfa543d4323897308cc80d51aaa0",
+    "mtime": 1796511910.751289,
+    "seen": 1796511913.932453,
+    "ast_hash": "189abbfe4af850606658f1b5746be583",
     "semantic_hash": ""
   },
   "docs/context/glossary.md": {
@@ -132,9 +132,9 @@
     "semantic_hash": ""
   },
   "docs/contexto/arquitectura.md": {
-    "mtime": 1796155909.1299205,
-    "seen": 1796155939.3038695,
-    "ast_hash": "35c5a4d9686d40af3ab1d64e20e5e8ef",
+    "mtime": 1796511910.751289,
+    "seen": 1796511913.9324625,
+    "ast_hash": "f96a826eb34b75272f9716474aa7df94",
     "semantic_hash": ""
   },
   "docs/contexto/convenciones.md": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "docs/contexto/frontend.md": {
-    "mtime": 1796155911.602212,
-    "seen": 1796155939.303881,
-    "ast_hash": "ba6b5d7ca005900d6131ed30dd52d319",
+    "mtime": 1796511910.752807,
+    "seen": 1796511913.9324746,
+    "ast_hash": "d6186bbc02d6a3c7b06a325ad31ab7cb",
     "semantic_hash": ""
   },
   "docs/contexto/glosario.md": {
@@ -174,9 +174,9 @@
     "semantic_hash": ""
   },
   "src/renderer/index.html": {
-    "mtime": 1796155885.287135,
-    "seen": 1796155939.303886,
-    "ast_hash": "dad29e345a50b5d0cf27dd5a4f1880f5",
+    "mtime": 1796511910.7365043,
+    "seen": 1796511913.9324799,
+    "ast_hash": "ae0e147a8c4e2a172127cb9b1d227a25",
     "semantic_hash": ""
   },
   "SocialHub.webp": {
