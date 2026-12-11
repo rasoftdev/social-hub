@@ -6,7 +6,7 @@ const SERVICES = {
   facebook: { name: 'Facebook', url: 'https://www.facebook.com', color: '#1877f2', letter: 'F', media: true },
   instagram: { name: 'Instagram', url: 'https://www.instagram.com', color: '#e1306c', letter: 'I', media: true },
   threads: { name: 'Threads', url: 'https://www.threads.com', color: '#000000', letter: 'T', media: false },
-  tiktok: { name: 'TikTok', url: 'https://www.tiktok.com', color: '#fe2c55', letter: 'T', media: false },
+  tiktok: { name: 'TikTok', url: 'https://www.tiktok.com', color: '#fe2c55', letter: 'T', media: false, ready: 'video' },
   x: { name: 'X', url: 'https://x.com', color: '#000000', letter: 'X', media: false },
   linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com', color: '#0a66c2', letter: 'L', media: false }
 };

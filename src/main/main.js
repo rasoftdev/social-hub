@@ -427,7 +427,14 @@ function createView(account) {
     const url = wc.getURL();
     const blank = status >= 400 && blankRetries < MAX_BLANK_RETRIES
       && await wc.executeJavaScript('!document.body?.childElementCount').catch(() => false);
-    if (!blank) return setLoading(account.id, false);
+    if (!blank) {
+      // Some sites finish loading well before they draw anything; LOADER_MAX_MS covers pages that never match.
+      const { ready } = SERVICES[account.service];
+      if (ready && loading.has(account.id)) {
+        await wc.executeJavaScript(`new Promise((done) => { const check = () => document.querySelector(${JSON.stringify(ready)}) ? done() : setTimeout(check, 300); check(); })`).catch(() => {});
+      }
+      return setLoading(account.id, false);
+    }
     blankRetries++;
     console.error('blank page:', account.service, status);
     retryLater(() => wc.loadURL(url).catch(() => {}));
