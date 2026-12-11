@@ -24,7 +24,11 @@ const titleCounts = {}; // accountId -> count parsed from page title
 const notifCounts = {}; // accountId -> notifications since last viewed
 const lastSound = {}; // accountId -> timestamp of last sound
 const wcToAcc = new Map(); // webContents.id -> accountId
+const loading = new Map(); // accountId -> reveal timer; the view stays hidden behind the UI loader meanwhile
 const SOUND_DEBOUNCE_MS = 1500;
+const RETRY_MS = 5000;
+const LOADER_MAX_MS = 15000; // reveal a slow or stuck page anyway
+const MAX_BLANK_RETRIES = 3; // keep low: hammering a site that is refusing us makes it worse
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -78,7 +82,7 @@ function effectiveLang() {
 function publicState() {
   const badges = {};
   for (const a of store.accounts) badges[a.id] = displayCount(a.id);
-  return { accounts: store.accounts, activeId: store.activeId, badges, mutedAll: store.mutedAll, pageOpen, lang: effectiveLang() };
+  return { accounts: store.accounts, activeId: store.activeId, badges, mutedAll: store.mutedAll, pageOpen, lang: effectiveLang(), loading: loading.has(store.activeId) };
 }
 
 function pushState() {
@@ -319,6 +323,7 @@ function configureSession(account) {
 function layoutViews() {
   if (!win || win.isDestroyed()) return;
   const [w, h] = win.getContentSize();
+  if (!w || !h) return; // minimized: sizing now would leave every view at 0x0 after restore
   const sidebarWidth = sidebarCollapsed ? SIDEBAR_COLLAPSED_WIDTH : SIDEBAR_WIDTH;
   for (const view of views.values()) {
     view.setBounds({
@@ -328,6 +333,21 @@ function layoutViews() {
       height: Math.max(0, h - TITLEBAR_HEIGHT)
     });
   }
+}
+
+function setLoading(id, on) {
+  if (on === loading.has(id)) return;
+  if (on) {
+    loading.set(id, setTimeout(() => setLoading(id, false), LOADER_MAX_MS));
+  } else {
+    clearTimeout(loading.get(id));
+    loading.delete(id);
+  }
+  if (!win || win.isDestroyed() || !views.has(id)) return;
+  showActive();
+  if (id !== store.activeId) return;
+  pushState();
+  if (!on && !pageOpen && !overlayOpen && win.isFocused()) views.get(id).webContents.focus();
 }
 
 function createView(account) {
@@ -385,11 +405,51 @@ function createView(account) {
     guardNavigation(event, url);
   });
 
+  // A failed load or a dead renderer leaves a blank view, so retry until a page commits.
+  let retry = null;
+  const retryLater = (load) => {
+    clearTimeout(retry);
+    setLoading(account.id, true);
+    retry = setTimeout(() => { if (!wc.isDestroyed()) load(); }, RETRY_MS);
+  };
+  // A site can answer with an error status and an empty page (TikTok sends 403), which counts as a successful load.
+  let status = 0;
+  let failed = false; // Chromium's error page also finishes loading
+  let blankRetries = 0;
+  wc.on('did-navigate', (_e, _url, code) => {
+    clearTimeout(retry);
+    status = code;
+    failed = false;
+    if (code < 400) blankRetries = 0;
+  });
+  wc.on('did-finish-load', async () => {
+    if (failed) return;
+    const url = wc.getURL();
+    const blank = status >= 400 && blankRetries < MAX_BLANK_RETRIES
+      && await wc.executeJavaScript('!document.body?.childElementCount').catch(() => false);
+    if (!blank) return setLoading(account.id, false);
+    blankRetries++;
+    console.error('blank page:', account.service, status);
+    retryLater(() => wc.loadURL(url).catch(() => {}));
+  });
+  wc.on('did-fail-load', (_e, code, desc, url, isMainFrame) => {
+    if (!isMainFrame || code === -3) return; // -3: aborted by a newer or blocked navigation
+    failed = true;
+    console.error('load failed:', account.service, code, desc);
+    retryLater(() => wc.loadURL(url).catch(() => {}));
+  });
+  wc.on('render-process-gone', (_e, { reason }) => {
+    if (reason === 'clean-exit') return;
+    console.error('renderer gone:', account.service, reason);
+    retryLater(() => wc.reload());
+  });
+
   wcToAcc.set(wc.id, account.id);
   wc.on('page-title-updated', (_e, title) => setTitleCount(account.id, parseTitleCount(title)));
 
   win.contentView.addChildView(view);
   views.set(account.id, view);
+  setLoading(account.id, true);
   layoutViews();
   wc.setAudioMuted(account.id !== store.activeId);
   wc.loadURL(SERVICES[account.service].url, { userAgent: USER_AGENT }).catch(() => {});
@@ -403,7 +463,7 @@ function showActive() {
   for (const [id, view] of views) {
     const wc = view.webContents;
     const active = id === store.activeId;
-    view.setVisible(!overlayOpen && !pageOpen && active);
+    view.setVisible(!overlayOpen && !pageOpen && active && !loading.has(id));
     if (wc.isDestroyed()) continue;
     // Only the active account may produce audio; background views are muted.
     const wasMuted = wc.isAudioMuted();
@@ -445,6 +505,7 @@ async function deleteAccount(id) {
   delete titleCounts[id];
   delete notifCounts[id];
   delete lastSound[id];
+  setLoading(id, false);
   store.remove(id);
   if (pageOpen) {
     // Inicio/Ajustes open: stay on it (views stay hidden via showActive below)
@@ -509,8 +570,10 @@ function registerIpc() {
     const id = validId(p);
     if (!id) throw new Error('Cuenta no válida');
     const view = views.get(id);
-    if (view) view.webContents.reload();
-    else selectAccount(id);
+    if (view) {
+      setLoading(id, true);
+      view.webContents.reload();
+    } else selectAccount(id);
     return true;
   });
 
@@ -660,6 +723,7 @@ function createWindow() {
     if (store.activeId) markViewed(store.activeId);
   });
   win.on('resize', layoutViews);
+  win.on('restore', layoutViews); // restoring fires no resize; lays out views created while minimized
   win.on('maximize', layoutViews);
   win.on('unmaximize', layoutViews);
   win.on('enter-full-screen', layoutViews);

@@ -17,6 +17,9 @@
   },
   "build": {
     "appId": "com.rasoftdev.socialhub",
+    "directories": {
+      "output": "release"
+    },
     "productName": "Social Hub",
     "copyright": "Copyright © 2026 RASOFTDEV",
     "files": [

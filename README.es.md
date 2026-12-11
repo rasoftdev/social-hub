@@ -112,7 +112,7 @@ npm run dist
 
 | Resultado | Detalles |
 | --- | --- |
-| `dist/Social_Hub_1.0.0.exe` | Instalador NSIS (`dist\Social_Hub_<versión>.exe`), no de un solo clic: permite elegir la carpeta de instalación. |
+| `release/Social_Hub_1.0.0.exe` | Instalador NSIS (`release\Social_Hub_<versión>.exe`), no de un solo clic: permite elegir la carpeta de instalación. |
 
 > [!NOTE]
 > El instalador no está firmado digitalmente, por lo que SmartScreen puede mostrar un aviso: pulsa "Más información → Ejecutar de todas formas".
@@ -135,7 +135,7 @@ npm run icons
 
 <br>
 
-Suele deberse a que el antivirus analiza `dist\win-unpacked`. Elimina la carpeta `dist` y vuelve a intentarlo.
+Otro programa (antivirus, o el explorador de archivos de un editor o terminal) tiene abierto un archivo de `release\win-unpacked`. Ciérralo o elimina esa carpeta y vuelve a intentarlo.
 
 </details>
 

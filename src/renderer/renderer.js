@@ -549,6 +549,7 @@ function renderPages() {
   $('page-settings').classList.toggle('hidden', !(open && currentPage === 'settings'));
   $('page-about').classList.toggle('hidden', !(open && currentPage === 'about'));
   $('content').classList.toggle('hidden', !open);
+  $('loader').classList.toggle('hidden', open || !state.loading);
   if (open && currentPage === 'home') renderHome();
   if (open && currentPage === 'settings') renderSettings();
 }
