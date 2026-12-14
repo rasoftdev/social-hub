@@ -64,6 +64,7 @@ Also included: single instance (a second launch focuses the existing window), in
 - Unread badges per account (sidebar) and per service (Home cards).
 - Counter on the taskbar icon (Windows) and window title "Social Hub (N)".
 - Alert sound, with a 1.5 s gap between alerts per account; mute everything or just one account.
+- Per-account **Suspend when unused** (context menu, off by default): the account loads only when opened and unloads after 5 minutes out of sight, saving RAM. The login is kept, but that account sends no alerts while unloaded. Not recommended for WhatsApp or other accounts you take calls on.
 - Window flashing when it is not focused.
 - Counters are detected from the page title (for example, "(3)") or from the service's web notifications.
 - Unread counts are cleared when you open the account or focus the window.

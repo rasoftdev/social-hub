@@ -30,7 +30,7 @@ class AccountStore {
       if (Array.isArray(data.accounts)) {
         this.accounts = data.accounts
           .filter((a) => a && typeof a.id === 'string' && isValidService(a.service) && cleanLabel(a.label))
-          .map((a) => ({ id: a.id, service: a.service, label: cleanLabel(a.label), muted: a.muted === true }));
+          .map((a) => ({ id: a.id, service: a.service, label: cleanLabel(a.label), muted: a.muted === true, suspend: a.suspend === true }));
       }
       this.mutedAll = data.mutedAll === true;
       this.lang = data.lang === 'es' || data.lang === 'en' ? data.lang : null;
@@ -58,7 +58,7 @@ class AccountStore {
   }
 
   add(service, label) {
-    const acc = { id: crypto.randomUUID(), service, label, muted: false };
+    const acc = { id: crypto.randomUUID(), service, label, muted: false, suspend: false };
     this.accounts.push(acc);
     this.save();
     return acc;
@@ -72,6 +72,11 @@ class AccountStore {
   setMuted(id, muted) {
     const a = this.get(id);
     if (a) { a.muted = muted === true; this.save(); }
+  }
+
+  setSuspend(id, suspend) {
+    const a = this.get(id);
+    if (a) { a.suspend = suspend === true; this.save(); }
   }
 
   setMutedAll(muted) {

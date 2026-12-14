@@ -63,6 +63,7 @@ También incluye: instancia única (abrir la aplicación por segunda vez enfoca 
 - Insignias de no leídos por cuenta (barra lateral) y por servicio (tarjetas de Inicio).
 - Contador en el icono de la barra de tareas (Windows) y título de la ventana "Social Hub (N)".
 - Sonido de aviso, con un margen de 1,5 s entre avisos por cuenta; silencia todo o solo una cuenta concreta.
+- **Suspender si no se usa**, por cuenta (menú contextual, desactivado por defecto): la cuenta se carga solo al abrirla y se descarga tras 5 minutos sin verla, lo que ahorra RAM. La sesión se conserva, pero esa cuenta no avisa mientras está descargada. No recomendado para WhatsApp ni para cuentas en las que recibas llamadas.
 - Parpadeo de la ventana cuando no está enfocada.
 - Los contadores se detectan a partir del título de la página (por ejemplo, "(3)") o de las notificaciones web del servicio.
 - Los no leídos se limpian al abrir la cuenta o al enfocar la ventana.

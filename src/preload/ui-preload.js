@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('hub', {
   reloadAccount: (id) => ipcRenderer.invoke('accounts:reload', { id: String(id) }),
   deleteAccount: (id) => ipcRenderer.invoke('accounts:delete', { id: String(id) }),
   setAccountMuted: (id, muted) => ipcRenderer.invoke('accounts:mute', { id: String(id), muted: muted === true }),
+  setAccountSuspend: (id, suspend) => ipcRenderer.invoke('accounts:suspend', { id: String(id), suspend: suspend === true }),
   reorderAccounts: (ids) => ipcRenderer.invoke('accounts:reorder', { ids: Array.isArray(ids) ? ids.map(String) : [] }),
   getAppInfo: () => ipcRenderer.invoke('app:info'),
   openProfile: () => ipcRenderer.invoke('about:profile'),

@@ -7,7 +7,14 @@ const STRINGS = {
     unread: '{n} sin leer',
     'tray.open': 'Abrir Social Hub',
     'tray.quit': 'Salir',
-    'tray.hint': 'Social Hub sigue abierto en la bandeja y te avisará de nuevas notificaciones.'
+    'tray.hint': 'Social Hub sigue abierto en la bandeja y te avisará de nuevas notificaciones.',
+    'permission.message': '{site} quiere usar: {what}',
+    'permission.detail': 'Cuenta: {account}. La respuesta se recuerda hasta cerrar Social Hub.',
+    'permission.allow': 'Permitir',
+    'permission.deny': 'Bloquear',
+    'permission.camera': 'cámara',
+    'permission.microphone': 'micrófono',
+    'permission.location': 'ubicación'
   },
   en: {
     'image.copy': 'Copy image',
@@ -15,7 +22,14 @@ const STRINGS = {
     unread: '{n} unread',
     'tray.open': 'Open Social Hub',
     'tray.quit': 'Quit',
-    'tray.hint': 'Social Hub is still running in the tray and will keep notifying you.'
+    'tray.hint': 'Social Hub is still running in the tray and will keep notifying you.',
+    'permission.message': '{site} wants to use: {what}',
+    'permission.detail': 'Account: {account}. Your answer is remembered until Social Hub closes.',
+    'permission.allow': 'Allow',
+    'permission.deny': 'Block',
+    'permission.camera': 'camera',
+    'permission.microphone': 'microphone',
+    'permission.location': 'location'
   }
 };
 
