@@ -441,6 +441,7 @@ function createView(account) {
   });
   wc.on('did-fail-load', (_e, code, desc, url, isMainFrame) => {
     if (!isMainFrame || code === -3) return; // -3: aborted by a newer or blocked navigation
+    if (!isInViewAllowed(account.service, url)) return; // blocked external link: never retry it inside the view
     failed = true;
     console.error('load failed:', account.service, code, desc);
     retryLater(() => wc.loadURL(url).catch(() => {}));
