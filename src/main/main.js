@@ -1,11 +1,12 @@
 'use strict';
 const path = require('path');
 const { pathToFileURL } = require('url');
-const { app, BrowserWindow, WebContentsView, ipcMain, session, shell, nativeTheme, nativeImage, Tray, Menu } = require('electron');
+const { app, BrowserWindow, WebContentsView, ipcMain, session, shell, nativeTheme, nativeImage, Tray, Menu, dialog } = require('electron');
 const { SERVICES, isValidService, isInViewAllowed, unwrapShim } = require('./services');
 const { AccountStore, cleanLabel } = require('./accounts');
 const { mt } = require('./i18n');
 const { applyServiceTheme } = require('./service-theme');
+const { applyPermissions } = require('./permissions');
 
 const SIDEBAR_WIDTH = 220; // keep in sync with #sidebar width in styles.css
 const SIDEBAR_COLLAPSED_WIDTH = 72; // keep in sync with collapsed sidebar styles
@@ -29,6 +30,16 @@ const SOUND_DEBOUNCE_MS = 1500;
 const RETRY_MS = 5000;
 const LOADER_MAX_MS = 15000; // reveal a slow or stuck page anyway
 const MAX_BLANK_RETRIES = 3; // keep low: hammering a site that is refusing us makes it worse
+const SUSPEND_AFTER_MS = 5 * 60 * 1000;
+const suspendTimers = new Map(); // accountId -> pending unload of its view
+const suspended = new Set(); // accountIds unloaded by suspension
+const quietUntil = {}; // accountId -> no title alerts before this timestamp
+const deleting = new Set();
+
+// Same ID as build.appId, so taskbar pins match the installer's shortcuts.
+app.setAppUserModelId('com.rasoftdev.socialhub');
+// Use Windows location: Chromium's default network provider needs a Google API key.
+app.commandLine.appendSwitch('enable-features', 'LocationProviderManager:LocationProviderManagerMode/PlatformOnly');
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -116,7 +127,7 @@ function setTitleCount(id, n) {
   titleCounts[id] = n;
   if (prevTitle > 0 && n === 0) notifCounts[id] = 0; // messages were read
   const after = displayCount(id);
-  if (after > before) {
+  if (after > before && !(Date.now() < quietUntil[id])) {
     playSound(id);
     flashIfUnfocused();
   }
@@ -297,6 +308,27 @@ function maybeShowTrayHint() {
 }
 
 // ---------- sessions ----------
+async function askPermission(accountId, origin, kinds) {
+  const lang = effectiveLang();
+  const account = store.get(accountId);
+  if (!account) return false;
+  showWindow(); // the request may come while the app sits in the tray
+  const { response } = await dialog.showMessageBox(win, {
+    type: 'question',
+    title: 'Social Hub',
+    message: mt(lang, 'permission.message', {
+      site: new URL(origin).hostname,
+      what: kinds.map((kind) => mt(lang, `permission.${kind}`)).join(', ')
+    }),
+    detail: mt(lang, 'permission.detail', { account: account.label || SERVICES[account.service].name }),
+    buttons: [mt(lang, 'permission.allow'), mt(lang, 'permission.deny')],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true
+  });
+  return response === 0;
+}
+
 const configured = new Set();
 
 function configureSession(account) {
@@ -306,16 +338,7 @@ function configureSession(account) {
   configured.add(partition);
 
   ses.setUserAgent(USER_AGENT);
-  const allowMedia = SERVICES[account.service].media;
-
-  // Only notifications (all services) and media (whatsapp/facebook/instagram) are allowed.
-  const allowed = (permission) => {
-    if (permission === 'notifications') return true;
-    if (permission === 'media') return allowMedia;
-    return false;
-  };
-  ses.setPermissionRequestHandler((_wc, permission, callback) => callback(allowed(permission)));
-  ses.setPermissionCheckHandler((_wc, permission) => allowed(permission));
+  applyPermissions(ses, (origin, kinds) => askPermission(account.id, origin, kinds));
   return ses;
 }
 
@@ -351,6 +374,8 @@ function setLoading(id, on) {
 }
 
 function createView(account) {
+  // shortcut: a reloaded page re-announces old unread, so its title alerts are muted for 15s.
+  if (suspended.delete(account.id)) quietUntil[account.id] = Date.now() + 15000;
   configureSession(account);
   const view = new WebContentsView({
     webPreferences: {
@@ -467,6 +492,58 @@ function createView(account) {
 const PAUSE_MEDIA_SCRIPT =
   "document.querySelectorAll('video,audio').forEach(m => { try { m.pause(); } catch (e) {} });";
 
+// ---------- suspension ----------
+function isViewing(id) {
+  return id === store.activeId && !pageOpen && win.isVisible() && !win.isMinimized();
+}
+
+function cancelSuspend(id) {
+  clearTimeout(suspendTimers.get(id));
+  suspendTimers.delete(id);
+}
+
+// Starts the countdown for suspendable views out of sight and cancels it for the rest.
+function scheduleSuspend() {
+  if (!win || win.isDestroyed()) return;
+  for (const id of views.keys()) {
+    const account = store.get(id);
+    if (!account || !account.suspend || isViewing(id)) cancelSuspend(id);
+    else if (!suspendTimers.has(id)) suspendTimers.set(id, setTimeout(() => suspendView(id), SUSPEND_AFTER_MS));
+  }
+}
+
+function suspendView(id) {
+  suspendTimers.delete(id);
+  const view = views.get(id);
+  if (!view) return;
+  // shortcut: only audio marks a view as busy (a silent call or an upload does not), check media capture if calls drop.
+  if (view.webContents.isCurrentlyAudible()) scheduleSuspend();
+  else {
+    suspended.add(id);
+    destroyView(id);
+  }
+}
+
+// Unloads the page; the session partition (and so the login) stays.
+function destroyView(id) {
+  cancelSuspend(id);
+  const view = views.get(id);
+  if (!view) return;
+  wcToAcc.delete(view.webContents.id);
+  win.contentView.removeChildView(view);
+  view.webContents.close();
+  views.delete(id);
+  setLoading(id, false); // drops the loader timer
+}
+
+// A view suspended while the window was hidden has to come back with it.
+function onWindowVisibility() {
+  if (!win || win.isDestroyed()) return;
+  const id = store.activeId;
+  if (id && !deleting.has(id) && isViewing(id) && !views.has(id)) createView(store.get(id));
+  showActive();
+}
+
 function showActive() {
   for (const [id, view] of views) {
     const wc = view.webContents;
@@ -480,6 +557,7 @@ function showActive() {
       wc.executeJavaScript(PAUSE_MEDIA_SCRIPT, false).catch(() => {});
     }
   }
+  scheduleSuspend();
 }
 
 function selectAccount(id) {
@@ -494,13 +572,8 @@ function selectAccount(id) {
 }
 
 async function deleteAccount(id) {
-  const view = views.get(id);
-  if (view) {
-    wcToAcc.delete(view.webContents.id);
-    win.contentView.removeChildView(view);
-    view.webContents.close();
-    views.delete(id);
-  }
+  deleting.add(id);
+  destroyView(id);
   const partition = partitionOf(id);
   const ses = session.fromPartition(partition);
   try {
@@ -513,8 +586,10 @@ async function deleteAccount(id) {
   delete titleCounts[id];
   delete notifCounts[id];
   delete lastSound[id];
-  setLoading(id, false);
+  delete quietUntil[id];
+  suspended.delete(id);
   store.remove(id);
+  deleting.delete(id);
   if (pageOpen) {
     // Inicio/Ajustes open: stay on it (views stay hidden via showActive below)
   } else if (store.activeId) selectAccount(store.activeId);
@@ -613,6 +688,16 @@ function registerIpc() {
     return publicState();
   });
 
+  ipcMain.handle('accounts:suspend', (_e, p) => {
+    const id = validId(p);
+    if (!id || typeof p.suspend !== 'boolean') throw new Error('Datos no válidos');
+    store.setSuspend(id, p.suspend);
+    if (!p.suspend && !views.has(id)) createView(store.get(id)); // back to notifying
+    showActive();
+    pushState();
+    return publicState();
+  });
+
   ipcMain.handle('app:info', () => ({ version: app.getVersion() }));
 
   // Fixed URL: the renderer never chooses what gets opened.
@@ -692,8 +777,7 @@ function createWindow() {
       preload: path.join(__dirname, '..', 'preload', 'ui-preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true,
-      backgroundThrottling: false // keep the UI renderer alive while hidden so the chime plays
+      sandbox: true
     }
   });
   win.setMenuBarVisibility(false);
@@ -730,6 +814,7 @@ function createWindow() {
     win.flashFrame(false);
     if (store.activeId) markViewed(store.activeId);
   });
+  for (const name of ['show', 'hide', 'minimize', 'restore']) win.on(name, onWindowVisibility);
   win.on('resize', layoutViews);
   win.on('restore', layoutViews); // restoring fires no resize; lays out views created while minimized
   win.on('maximize', layoutViews);
@@ -745,16 +830,18 @@ function createWindow() {
   });
   win.on('closed', () => {
     win = null;
+    for (const id of views.keys()) cancelSuspend(id);
     views.clear();
   });
 
   win.loadFile(indexFile);
   win.webContents.once('did-finish-load', () => {
     pageOpen = true; // always start on Inicio
-    // preload all accounts hidden so their badges keep updating: active first, rest staggered
+    // preload accounts hidden so their badges keep updating: active first, rest staggered; suspendable ones wait
     const queue = [];
     if (store.activeId) queue.push(store.activeId);
     for (const a of store.accounts) if (!queue.includes(a.id)) queue.push(a.id);
+    for (let i = queue.length - 1; i >= 0; i--) if (store.get(queue[i]).suspend) queue.splice(i, 1);
     const next = () => {
       if (!win || win.isDestroyed()) return;
       const id = queue.shift();

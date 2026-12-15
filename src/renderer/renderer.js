@@ -122,6 +122,13 @@ function renderSidebar() {
       flag.append(speakerIcon(true));
       sub.append(flag);
     }
+    if (acc.suspend) {
+      const flag = document.createElement('span');
+      flag.className = 'mute-flag';
+      flag.title = t('acc.suspend');
+      flag.append(iconGlyph('moon'));
+      sub.append(flag);
+    }
     info.append(name, sub);
 
     const icon = iconEl(svc);
@@ -233,6 +240,16 @@ function openCtxMenu(id, pos) {
         closeCtxMenu(true);
         if (!cur) return;
         try { setState(await window.hub.setAccountMuted(id, !cur.muted)); } catch { /* ignore */ }
+      }
+    },
+    {
+      label: acc.suspend ? t('ctx.keepLoaded') : t('ctx.suspend'),
+      icon: acc.suspend ? 'sun' : 'moon',
+      run: async () => {
+        const cur = state.accounts.find((a) => a.id === id);
+        closeCtxMenu(true);
+        if (!cur) return;
+        try { setState(await window.hub.setAccountSuspend(id, !cur.suspend)); } catch { /* ignore */ }
       }
     },
     'sep',
