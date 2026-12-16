@@ -40,7 +40,7 @@ function isSameService(service, url) {
 const AUTH_DOMAINS = ['accounts.google.com', 'appleid.apple.com', 'login.microsoftonline.com', 'login.live.com'];
 
 // Link shims match a service domain but lead to external sites.
-const SHIM_HOSTS = ['l.facebook.com', 'lm.facebook.com', 'l.instagram.com'];
+const SHIM_HOSTS = ['l.facebook.com', 'lm.facebook.com', 'l.instagram.com', 'l.threads.com', 'l.threads.net'];
 const SHIM_PATH_PREFIX_LINKEDIN = '/redir/';
 
 const hostMatches = (host, d) => host === d || host.endsWith('.' + d);
