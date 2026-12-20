@@ -31,6 +31,10 @@ const RETRY_MS = 5000;
 const LOADER_MAX_MS = 15000; // reveal a slow or stuck page anyway
 const MAX_BLANK_RETRIES = 3; // keep low: hammering a site that is refusing us makes it worse
 const SUSPEND_AFTER_MS = 5 * 60 * 1000;
+const MEMORY_CHECK_MS = 2 * 60 * 1000;
+const MEMORY_LIMIT_KB = 800 * 1024; // private memory of one account's page
+const MEMORY_RELOAD_GAP_MS = 30 * 60 * 1000; // a page that stays heavy is not reloaded nonstop
+const memoryReloadedAt = {}; // accountId -> last memory reload
 const suspendTimers = new Map(); // accountId -> pending unload of its view
 const suspended = new Set(); // accountIds unloaded by suspension
 const quietUntil = {}; // accountId -> no title alerts before this timestamp
@@ -40,6 +44,8 @@ const deleting = new Set();
 app.setAppUserModelId('com.rasoftdev.socialhub');
 // Use Windows location: Chromium's default network provider needs a Google API key.
 app.commandLine.appendSwitch('enable-features', 'LocationProviderManager:LocationProviderManagerMode/PlatformOnly');
+// Save RAM: no pre-started spare renderer and no previous pages kept alive for Back.
+app.commandLine.appendSwitch('disable-features', 'SpareRendererForSitePerProcess,BackForwardCache');
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -125,7 +131,8 @@ function setTitleCount(id, n) {
   const before = displayCount(id);
   const prevTitle = titleCounts[id] || 0;
   titleCounts[id] = n;
-  if (prevTitle > 0 && n === 0) notifCounts[id] = 0; // messages were read
+  // Messages were read, unless a reload just blanked the title.
+  if (prevTitle > 0 && n === 0 && !(Date.now() < quietUntil[id])) notifCounts[id] = 0;
   const after = displayCount(id);
   if (after > before && !(Date.now() < quietUntil[id])) {
     playSound(id);
@@ -524,6 +531,24 @@ function suspendView(id) {
   }
 }
 
+// Feeds grow without bound while a page stays open: reload the bloated ones that are out of sight.
+// shortcut: an unsent draft or a silent call in that account is lost, check media capture and inputs if it bites.
+function reloadBloated() {
+  if (!win || win.isDestroyed()) return;
+  const memory = new Map(app.getAppMetrics().map((m) => [m.pid, m.memory.privateBytes]));
+  for (const [id, view] of views) {
+    const wc = view.webContents;
+    if (wc.isDestroyed() || isViewing(id) || loading.has(id) || wc.isCurrentlyAudible()) continue;
+    const kb = memory.get(wc.getOSProcessId());
+    if (!(kb > MEMORY_LIMIT_KB) || Date.now() - memoryReloadedAt[id] < MEMORY_RELOAD_GAP_MS) continue;
+    memoryReloadedAt[id] = Date.now();
+    console.log('memory reload:', store.get(id)?.service, Math.round(kb / 1024), 'MB');
+    quietUntil[id] = Date.now() + 15000; // old unread is announced again
+    setLoading(id, true);
+    wc.reload();
+  }
+}
+
 // Unloads the page; the session partition (and so the login) stays.
 function destroyView(id) {
   cancelSuspend(id);
@@ -587,6 +612,7 @@ async function deleteAccount(id) {
   delete notifCounts[id];
   delete lastSound[id];
   delete quietUntil[id];
+  delete memoryReloadedAt[id];
   suspended.delete(id);
   store.remove(id);
   deleting.delete(id);
@@ -867,6 +893,7 @@ app.whenReady().then(() => {
   registerIpc();
   createWindow();
   createTray();
+  setInterval(reloadBloated, MEMORY_CHECK_MS);
   app.on('second-instance', showWindow);
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
