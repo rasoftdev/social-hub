@@ -10,7 +10,7 @@
 
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-1E6FF2?style=flat-square&logo=windows&logoColor=white)
 ![Electron 45](https://img.shields.io/badge/Electron-45-1E6FF2?style=flat-square&logo=electron&logoColor=white)
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-FF7A1A?style=flat-square)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-FF7A1A?style=flat-square)
 ![Languages: ES | EN](https://img.shields.io/badge/lang-ES%20%7C%20EN-FF7A1A?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-050A16?style=flat-square)
 
@@ -65,6 +65,7 @@ Also included: single instance (a second launch focuses the existing window), in
 - Counter on the taskbar icon (Windows) and window title "Social Hub (N)".
 - Alert sound, with a 1.5 s gap between alerts per account; mute everything or just one account.
 - Per-account **Suspend when unused** (context menu, off by default): the account loads only when opened and unloads after 5 minutes out of sight, saving RAM. The login is kept, but that account sends no alerts while unloaded. Not recommended for WhatsApp or other accounts you take calls on.
+- Per-account **Back button** (context menu, off by default): shows a back arrow in the title bar while that account is open.
 - Window flashing when it is not focused.
 - Counters are detected from the page title (for example, "(3)") or from the service's web notifications.
 - Unread counts are cleared when you open the account or focus the window.
@@ -114,7 +115,9 @@ npm run dist
 
 | Output | Details |
 | --- | --- |
-| `release/Social_Hub_1.0.0.exe` | NSIS installer (`release\Social_Hub_<version>.exe`), not one-click: lets you choose the install folder. |
+| `release/Social_Hub_1.1.0.exe` | NSIS installer (`release\Social_Hub_<version>.exe`), not one-click: lets you choose the install folder. |
+
+**Releases and updates:** bump `version` in `package.json`, commit and push a matching `v<version>` tag. GitHub Actions builds the installer and publishes the release; installed apps download it and offer to restart.
 
 > [!NOTE]
 > The installer is not digitally signed, so SmartScreen may show a warning: click "More info → Run anyway".

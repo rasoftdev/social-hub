@@ -1,6 +1,6 @@
 {
   "name": "social-hub",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Social Hub - multi-account wrapper for WhatsApp, Facebook, Instagram, Threads, TikTok, X and LinkedIn",
   "main": "src/main/main.js",
   "author": {
@@ -12,7 +12,7 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis",
+    "dist": "electron-builder --win nsis --publish never",
     "icons": "node scripts/make-icons.js"
   },
   "build": {
@@ -26,6 +26,12 @@
       "src/**/*",
       "package.json"
     ],
+    "publish": {
+      "provider": "github",
+      "owner": "rasoftdev",
+      "repo": "social-hub",
+      "releaseType": "draft"
+    },
     "win": {
       "target": "nsis",
       "icon": "build/icon.ico"
@@ -45,5 +51,8 @@
     "lucide-static": "^1.80.0",
     "png-to-ico": "^3.0.2",
     "sharp": "^0.35.5"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

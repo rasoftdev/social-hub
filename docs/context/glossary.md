@@ -3,7 +3,7 @@
 | Term | Meaning in Social Hub |
 | --- | --- |
 | Service | Supported website with an ID and URL in `SERVICES`. |
-| Account | Local record with UUID, service ID, display label, mute flag and suspend flag. Signing in happens on the service website. |
+| Account | Local record with UUID, service ID, display label, mute flag, suspend flag and Back button flag. Signing in happens on the service website. |
 | Partition | Persistent Electron session named `persist:acc-<id>` that stores account browsing data. |
 | Account view | `WebContentsView` hosting the service website for one account. |
 | Home | Default local page with service cards, account lists and unread badges. |

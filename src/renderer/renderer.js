@@ -252,6 +252,16 @@ function openCtxMenu(id, pos) {
         try { setState(await window.hub.setAccountSuspend(id, !cur.suspend)); } catch { /* ignore */ }
       }
     },
+    {
+      label: acc.back ? t('ctx.hideBack') : t('ctx.showBack'),
+      icon: 'arrow-left',
+      run: async () => {
+        const cur = state.accounts.find((a) => a.id === id);
+        closeCtxMenu(true);
+        if (!cur) return;
+        try { setState(await window.hub.setAccountBack(id, !cur.back)); } catch { /* ignore */ }
+      }
+    },
     'sep',
     { label: t('ctx.up'), icon: 'arrow-up', disabled: idx === 0, run: () => { closeCtxMenu(true); moveAccount(id, -1); } },
     { label: t('ctx.down'), icon: 'arrow-down', disabled: idx === last, run: () => { closeCtxMenu(true); moveAccount(id, 1); } },
@@ -567,6 +577,9 @@ function renderPages() {
   $('page-about').classList.toggle('hidden', !(open && currentPage === 'about'));
   $('content').classList.toggle('hidden', !open);
   $('loader').classList.toggle('hidden', open || !state.loading);
+  const acc = state.accounts.find((a) => a.id === state.activeId);
+  $('back-btn').classList.toggle('hidden', open || !(acc && acc.back));
+  $('back-btn').disabled = !state.canGoBack;
   if (open && currentPage === 'home') renderHome();
   if (open && currentPage === 'settings') renderSettings();
 }
@@ -714,6 +727,7 @@ async function requestDelete(id) {
   if (acc && (await confirmDelete(acc))) setState(await window.hub.deleteAccount(id));
 }
 
+$('back-btn').addEventListener('click', () => { window.hub.goBack(state.activeId).catch(() => {}); });
 $('about-year').textContent = String(new Date().getFullYear());
 $('about-profile').addEventListener('click', () => { window.hub.openProfile(); });
 $('sidebar-toggle').addEventListener('click', () => {

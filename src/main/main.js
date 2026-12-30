@@ -1,6 +1,7 @@
 'use strict';
 const path = require('path');
 const { pathToFileURL } = require('url');
+const { autoUpdater } = require('electron-updater');
 const { app, BrowserWindow, WebContentsView, ipcMain, session, shell, nativeTheme, nativeImage, Tray, Menu, dialog } = require('electron');
 const { SERVICES, isValidService, isInViewAllowed, unwrapShim } = require('./services');
 const { AccountStore, cleanLabel } = require('./accounts');
@@ -99,7 +100,8 @@ function effectiveLang() {
 function publicState() {
   const badges = {};
   for (const a of store.accounts) badges[a.id] = displayCount(a.id);
-  return { accounts: store.accounts, activeId: store.activeId, badges, mutedAll: store.mutedAll, pageOpen, lang: effectiveLang(), loading: loading.has(store.activeId) };
+  const canGoBack = !!views.get(store.activeId)?.webContents.navigationHistory.canGoBack();
+  return { canGoBack, accounts: store.accounts, activeId: store.activeId, badges, mutedAll: store.mutedAll, pageOpen, lang: effectiveLang(), loading: loading.has(store.activeId) };
 }
 
 function pushState() {
@@ -484,6 +486,17 @@ function createView(account) {
     retryLater(() => wc.reload());
   });
 
+  // Refreshes the title bar Back button when the history changes (single-page sites navigate in page).
+  let couldGoBack = false;
+  const onHistory = () => {
+    const can = wc.navigationHistory.canGoBack();
+    if (can === couldGoBack) return;
+    couldGoBack = can;
+    pushState();
+  };
+  wc.on('did-navigate', onHistory);
+  wc.on('did-navigate-in-page', onHistory);
+
   wcToAcc.set(wc.id, account.id);
   wc.on('page-title-updated', (_e, title) => setTitleCount(account.id, parseTitleCount(title)));
 
@@ -724,6 +737,25 @@ function registerIpc() {
     return publicState();
   });
 
+  ipcMain.handle('accounts:back-button', (_e, p) => {
+    const id = validId(p);
+    if (!id || typeof p.back !== 'boolean') throw new Error('Datos no válidos');
+    store.setBack(id, p.back);
+    pushState();
+    return publicState();
+  });
+
+  ipcMain.handle('accounts:go-back', (_e, p) => {
+    const id = validId(p);
+    if (!id) throw new Error('Cuenta no válida');
+    const wc = views.get(id)?.webContents;
+    if (wc?.navigationHistory.canGoBack()) {
+      wc.navigationHistory.goBack();
+      if (id === store.activeId && !pageOpen && !overlayOpen) wc.focus(); // the click left focus on the shell
+    }
+    return true;
+  });
+
   ipcMain.handle('app:info', () => ({ version: app.getVersion() }));
 
   // Fixed URL: the renderer never chooses what gets opened.
@@ -785,6 +817,33 @@ function registerIpc() {
     layoutViews();
     return true;
   });
+}
+
+// ---------- updates ----------
+const UPDATE_CHECK_MS = 6 * 60 * 60 * 1000; // the app stays in the tray for days
+
+// Downloads new GitHub releases in the background; installs on restart or on quit.
+function startUpdates() {
+  if (!app.isPackaged) return;
+  autoUpdater.on('error', (e) => console.error('update error:', e.message));
+  autoUpdater.once('update-downloaded', async ({ version }) => {
+    const lang = effectiveLang();
+    showWindow();
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'info',
+      title: 'Social Hub',
+      message: mt(lang, 'update.message', { version }),
+      detail: mt(lang, 'update.detail'),
+      buttons: [mt(lang, 'update.restart'), mt(lang, 'update.later')],
+      defaultId: 1, // the dialog appears at any moment: a stray Enter must not restart
+      cancelId: 1,
+      noLink: true
+    });
+    if (response === 0) autoUpdater.quitAndInstall(true, true);
+  });
+  const check = () => autoUpdater.checkForUpdates().catch(() => {}); // reported by the 'error' event
+  check();
+  setInterval(check, UPDATE_CHECK_MS);
 }
 
 // ---------- window ----------
@@ -894,6 +953,7 @@ app.whenReady().then(() => {
   createWindow();
   createTray();
   setInterval(reloadBloated, MEMORY_CHECK_MS);
+  startUpdates();
   app.on('second-instance', showWindow);
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

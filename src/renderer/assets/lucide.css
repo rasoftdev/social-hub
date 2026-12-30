@@ -27,6 +27,7 @@
 .icon-trash-2::before { content: "\e18e"; }
 .icon-external-link::before { content: "\e0b9"; }
 .icon-info::before { content: "\e0f9"; }
+.icon-arrow-left::before { content: "\e048"; }
 .icon-arrow-up::before { content: "\e04a"; }
 .icon-arrow-down::before { content: "\e042"; }
 .icon-moon::before { content: "\e11e"; }

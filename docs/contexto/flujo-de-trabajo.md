@@ -6,4 +6,6 @@
 4. Cuando cambie la marca o haya que regenerar los iconos de empaquetado, ejecuta `npm run icons` desde la raíz. La fuente es `src/renderer/assets/logo.svg`. El script escribe `build/icon.png`, `build/icon.ico` y `src/assets/icon.png`.
 5. Para generar el paquete de Windows, ejecuta `npm run dist`. Comprueba `release/Social_Hub_<versión>.exe` y el selector de directorio de instalación. El README indica que el instalador se distribuye sin firma.
 
-[PENDING: procedimientos de publicación, firma e integración continua.]
+6. Para publicar, sube `version` en `package.json`, haz commit y envía la etiqueta `v<versión>`. `.github/workflows/release.yml` publica el instalador y `latest.yml` en GitHub Releases, que `electron-updater` consulta (solo la app empaquetada, al iniciar y cada 6 horas).
+
+[PENDING: procedimiento de firma.]

@@ -3,7 +3,7 @@
 | Término | Significado en Social Hub |
 | --- | --- |
 | Servicio | Sitio compatible con ID y URL en `SERVICES`. |
-| Cuenta | Registro local con UUID, ID de servicio, nombre visible, estado de silencio y de suspensión. El inicio de sesión ocurre en el sitio del servicio. |
+| Cuenta | Registro local con UUID, ID de servicio, nombre visible, estado de silencio, de suspensión y de botón Atrás. El inicio de sesión ocurre en el sitio del servicio. |
 | Partición | Sesión persistente de Electron llamada `persist:acc-<id>` que guarda los datos de navegación de una cuenta. |
 | Vista de cuenta | `WebContentsView` que aloja el sitio del servicio para una cuenta. |
 | Inicio | Página local predeterminada con tarjetas de servicios, listas de cuentas e insignias de no leídos. |

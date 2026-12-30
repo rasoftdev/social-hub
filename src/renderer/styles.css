@@ -31,6 +31,12 @@ button { font: inherit; color: inherit; }
 /* Custom title bar: drag region; the native window controls are drawn by titleBarOverlay. */
 #titlebar { position: fixed; top: 0; left: 0; right: 0; height: 36px; -webkit-app-region: drag; z-index: 5; }
 #sidebar, #accounts, button, input, .segmented, .acc, .card, .switch { -webkit-app-region: no-drag; }
+.back-btn { position: absolute; top: 4px; left: 228px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; font-size: 16px; }
+body.sidebar-collapsed .back-btn { left: 80px; }
+.back-btn:hover:not(:disabled) { background: rgba(30, 111, 242, .18); }
+.back-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.back-btn:disabled { opacity: .4; cursor: default; }
+.back-btn.hidden { display: none; }
 
 /* Sidebar (width must match SIDEBAR_WIDTH in main.js) */
 #sidebar { position: fixed; top: 36px; bottom: 0; left: 0; width: 220px; background: rgba(10, 18, 34, .92); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 8px 12px 12px; }

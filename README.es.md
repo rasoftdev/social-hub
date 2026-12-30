@@ -10,7 +10,7 @@
 
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-1E6FF2?style=flat-square&logo=windows&logoColor=white)
 ![Electron 45](https://img.shields.io/badge/Electron-45-1E6FF2?style=flat-square&logo=electron&logoColor=white)
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-FF7A1A?style=flat-square)
+![Version 1.1.0](https://img.shields.io/badge/version-1.1.0-FF7A1A?style=flat-square)
 ![Languages: ES | EN](https://img.shields.io/badge/lang-ES%20%7C%20EN-FF7A1A?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-050A16?style=flat-square)
 
@@ -64,6 +64,7 @@ También incluye: instancia única (abrir la aplicación por segunda vez enfoca 
 - Contador en el icono de la barra de tareas (Windows) y título de la ventana "Social Hub (N)".
 - Sonido de aviso, con un margen de 1,5 s entre avisos por cuenta; silencia todo o solo una cuenta concreta.
 - **Suspender si no se usa**, por cuenta (menú contextual, desactivado por defecto): la cuenta se carga solo al abrirla y se descarga tras 5 minutos sin verla, lo que ahorra RAM. La sesión se conserva, pero esa cuenta no avisa mientras está descargada. No recomendado para WhatsApp ni para cuentas en las que recibas llamadas.
+- **Botón Atrás**, por cuenta (menú contextual, desactivado por defecto): muestra una flecha de retroceso en la barra de título mientras esa cuenta está abierta.
 - Parpadeo de la ventana cuando no está enfocada.
 - Los contadores se detectan a partir del título de la página (por ejemplo, "(3)") o de las notificaciones web del servicio.
 - Los no leídos se limpian al abrir la cuenta o al enfocar la ventana.
@@ -113,7 +114,9 @@ npm run dist
 
 | Resultado | Detalles |
 | --- | --- |
-| `release/Social_Hub_1.0.0.exe` | Instalador NSIS (`release\Social_Hub_<versión>.exe`), no de un solo clic: permite elegir la carpeta de instalación. |
+| `release/Social_Hub_1.1.0.exe` | Instalador NSIS (`release\Social_Hub_<versión>.exe`), no de un solo clic: permite elegir la carpeta de instalación. |
+
+**Releases y actualizaciones:** sube `version` en `package.json`, haz commit y envía una etiqueta `v<versión>` igual. GitHub Actions compila el instalador y publica el release; las apps instaladas lo descargan y ofrecen reiniciar.
 
 > [!NOTE]
 > El instalador no está firmado digitalmente, por lo que SmartScreen puede mostrar un aviso: pulsa "Más información → Ejecutar de todas formas".

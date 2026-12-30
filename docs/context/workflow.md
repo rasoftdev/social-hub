@@ -6,4 +6,6 @@
 4. When branding changes or packaging icons need regeneration, run `npm run icons` from the repo root. The source is `src/renderer/assets/logo.svg`. The script writes `build/icon.png`, `build/icon.ico` and `src/assets/icon.png`.
 5. For a Windows package, run `npm run dist`. Check `release/Social_Hub_<version>.exe` and the install-directory prompt. The README describes the installer as unsigned.
 
-[PENDING: release publishing, signing and CI procedures.]
+6. To release, bump `version` in `package.json`, commit, and push the tag `v<version>`. `.github/workflows/release.yml` publishes the installer and `latest.yml` to GitHub Releases, which `electron-updater` reads (packaged app only, checked at startup and every 6 hours).
+
+[PENDING: signing procedure.]
